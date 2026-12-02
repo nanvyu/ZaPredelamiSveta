@@ -58,7 +58,7 @@ with toolset_registry.tool_raising_exceptions():
     log('INVENTORY SAVED')
     # Discover existing widget hierarchy without modifying the original assets.
     log('ITER API '+str([x for x in dir(unreal) if 'Iterator' in x or 'objects' in x.lower()]))
-    for path in ['/Game/Widgets/BP_Workshop', '/Game/Widgets/BP_Machine_engine']:
+    for path in ['/Game/UI/ResourceWorkshop/WBP_Workshop', '/Game/UI/ResourceWorkshop/WBP_MachineEngine']:
         wbp = unreal.load_asset(path)
         tree = unreal.find_object(wbp, 'WidgetTree')
         for name in ['CanvasPanel_0','CanvasPanel','Root','Image_0','Image_1','Button_0','Overlay_0']:

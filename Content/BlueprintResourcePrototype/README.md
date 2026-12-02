@@ -36,7 +36,7 @@
 - `WBP_ResourceWorkshop` — редактируемый UMG-экран, обработчики кнопок, `BindRecipeButtons` и `RefreshInventory`.
 - `Lvl_ResourceWorkshop` — отдельная демонстрационная карта.
 
-Исходные `Widgets/BP_Workshop` и `Widgets/BP_Machine_engine` используются как изображения станций внутри нового экрана.
+Исходные `UI/ResourceWorkshop/WBP_Workshop` и `UI/ResourceWorkshop/WBP_MachineEngine` используются как изображения станций внутри нового экрана.
 
 ## Условности прототипа
 

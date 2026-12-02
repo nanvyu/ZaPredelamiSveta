@@ -80,7 +80,7 @@ with toolset_registry.tool_raising_exceptions():
     assert levels.new_level_from_template(map_path,'/Engine/Maps/Templates/Template_Default')
     actors=unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     world=unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
-    gm=unreal.load_asset('/Game/ThirdPerson/Blueprints/BP_ThirdPersonGameMode')
+    gm=unreal.load_asset('/Game/Core/Player/BP_BaseGameMode')
     world.get_world_settings().set_editor_property('default_game_mode',gm.generated_class())
     starts=[a for a in actors.get_all_level_actors() if isinstance(a,unreal.PlayerStart)]
     start=starts[0] if starts else actors.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(0,0,120))

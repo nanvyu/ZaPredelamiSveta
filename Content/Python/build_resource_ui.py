@@ -31,7 +31,7 @@ with toolset_registry.tool_raising_exceptions():
     inventory=unreal.load_asset(ROOT+'/BP_ResourceInventory')
     destination=ROOT+'/WBP_ResourceWorkshop'
     assert not unreal.EditorAssetLibrary.does_asset_exist(destination),'Screen already exists; inspect before rebuilding.'
-    bp=unreal.EditorAssetLibrary.duplicate_asset('/Game/Input/Touch/UI_TouchSimple',destination)
+    bp=unreal.EditorAssetLibrary.duplicate_asset('/Game/Input/Touch/WBP_TouchSimple',destination)
     tree=unreal.find_object(bp,'WidgetTree')
     roots=[w for w in unreal.ObjectIterator(unreal.PanelWidget) if w.get_outer()==tree and w.get_parent() is None]
     assert len(roots)==1, roots
@@ -70,7 +70,7 @@ with toolset_registry.tool_raising_exceptions():
     label('Title','ПОЛЕВАЯ МАСТЕРСКАЯ',40,25,1250,55,34)
     label('Subtitle','Собери материалы → обработай → восстанови привод мобильной лаборатории',40,88,1460,42,22)
     art=new(unreal.WidgetSwitcher,'StationArt',True); place(art,40,155,930,445)
-    for index,source in enumerate(['/Game/Widgets/BP_Workshop','/Game/Widgets/BP_Machine_engine']):
+    for index,source in enumerate(['/Game/UI/ResourceWorkshop/WBP_Workshop','/Game/UI/ResourceWorkshop/WBP_MachineEngine']):
         user_widget=unreal.new_object(unreal.load_asset(source).generated_class(),tree,'ExistingArt'+str(index))
         art.add_child(user_widget)
     label('ArtCaption','Исходные экраны проекта: дерево / камень',40,610,920,35,20)

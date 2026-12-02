@@ -2,10 +2,10 @@ import unreal
 
 
 ASSETS = [
-    "/Game/Widgets/BP_Workshop",
-    "/Game/Widgets/BP_Machine_engine",
-    "/Game/Widgets/T_Widget1",
-    "/Game/Widgets/T_Widget2",
+    "/Game/UI/ResourceWorkshop/WBP_Workshop",
+    "/Game/UI/ResourceWorkshop/WBP_MachineEngine",
+    "/Game/UI/ResourceWorkshop/T_Workshop_BC",
+    "/Game/UI/ResourceWorkshop/T_MachineEngine_BC",
 ]
 
 
