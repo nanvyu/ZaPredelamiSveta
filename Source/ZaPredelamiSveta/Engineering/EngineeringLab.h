@@ -62,7 +62,7 @@ public:
     AEngineeringObject();
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Engineering") FName ObjectId;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Engineering") FText DisplayName;
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Engineering") EEngineeringRole Role = EEngineeringRole::Material;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Engineering") EEngineeringRole ObjectRole = EEngineeringRole::Material;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Engineering") EEngineeringItem Item = EEngineeringItem::Metal;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Engineering") float InteractionRadius = 210.f;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly) TObjectPtr<UStaticMeshComponent> Mesh;
