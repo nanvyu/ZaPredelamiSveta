@@ -1,4 +1,6 @@
 #include "StoryEpisode.h"
+#include "Engineering/EngineeringLab.h"
+#include "Engine/GameInstance.h"
 
 #include "Blueprint/WidgetTree.h"
 #include "Components/Border.h"
@@ -149,7 +151,19 @@ void AStoryEpisodeDirector::InitializeEpisode()
     Widget = CreateWidget<UStoryEpisodeWidget>(Player, UStoryEpisodeWidget::StaticClass());
     if (Widget) Widget->AddToViewport(100);
     if (!SequenceError.IsEmpty()) { UE_LOG(LogTemp, Error, TEXT("Story episode: %s"), *SequenceError); RefreshWidget(); return; }
-    EnterStep(0);
+    if (auto* State = GetGameInstance()->GetSubsystem<UEngineeringProgress>(); State && State->bStorySaved && Sequence->Steps.IsValidIndex(State->StoryIndex))
+    {
+        ItemStage = EStoryItemStage(State->StoryItem); SampleQuality = State->StoryQuality; MachineAttempts = State->StoryAttempts;
+        bMachineWorks = State->bStoryWorks; Objective = State->StoryObjective; CompletedStepIds = State->StoryCompleted;
+        bSecondaryUnlocked = MachineAttempts > 0;
+        for (auto& Pair : Targets)
+        {
+            if (Pair.Key == TEXT("SampleFirst")) Pair.Value->SetAvailable(SampleQuality == 0 && MachineAttempts == 0);
+            if (Pair.Key == TEXT("SampleSecond")) Pair.Value->SetAvailable(bSecondaryUnlocked && SampleQuality != 2);
+        }
+        EnterStep(State->StoryIndex);
+    }
+    else EnterStep(0);
 }
 
 void AStoryEpisodeDirector::SetControlLocked(bool bLocked)
